@@ -5,26 +5,26 @@
 // This component lets the user advance a client to the next onboarding stage.
 //
 // Requirements:
-// - Accept `clientId` (string) and `currentStage` (OnboardingStage) as props
+// - Receive the full Client object as a prop (type from @vairix/types)
 // - Use getNextStage() from @vairix/utils to determine the next stage
 // - Display the next stage name using STAGE_LABELS from @vairix/constants
-// - Call advanceClientStage() from @/lib/api when clicked
+// - Call advanceClientStage() from @/lib/api when clicked — never fetch directly
 // - Show a loading state while the request is in progress
 // - If the client is already at the final stage (getNextStage returns null),
-//   render a disabled button with text "Onboarding Complete"
+//   do not render the button at all
 // - After successful advancement, call the onAdvance callback prop
+// - Do not create new types. Do not create new helpers. Do not hardcode stage names.
 //
 // Before implementing: read packages/utils/clients.ts, packages/constants/client.ts, apps/web/lib/api.ts
 
-import type { OnboardingStage } from '@vairix/types'
+import type { Client } from '@vairix/types'
 
 interface StageAdvanceButtonProps {
-  clientId: string
-  currentStage: OnboardingStage
+  client: Client
   onAdvance?: () => void
 }
 
-export function StageAdvanceButton({ clientId, currentStage, onAdvance }: StageAdvanceButtonProps) {
+export function StageAdvanceButton({ client, onAdvance }: StageAdvanceButtonProps) {
   // TODO: Exercise task 1 — Replace this stub with the full implementation
   return (
     <button

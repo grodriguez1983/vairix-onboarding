@@ -60,8 +60,7 @@ export default function ClientDetailPage({
           />
           <div className="flex justify-end">
             <StageAdvanceButton
-              clientId={client.id}
-              currentStage={client.currentStage}
+              client={client}
               onAdvance={refetch}
             />
           </div>
